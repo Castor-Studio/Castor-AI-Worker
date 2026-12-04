@@ -1,6 +1,7 @@
 using Castor.AI.Contracts.V1;
 using Castor.AI.Worker.Models;
 using Castor.AI.Worker.Strategies.Football;
+using Castor.AI.Worker.Strategies.Paintball;
 using Castor.AI.Worker.Strategies.Podcast;
 
 namespace Castor.AI.Worker.Strategies;
@@ -11,7 +12,8 @@ namespace Castor.AI.Worker.Strategies;
 /// </summary>
 public sealed class StrategyCatalog(WorkerOptions options, WorkerState state, ModelStore models)
 {
-    public static IReadOnlyList<string> KnownDomains { get; } = [PodcastStrategy.Domain, FootballStrategy.Domain];
+    public static IReadOnlyList<string> KnownDomains { get; } =
+        [PodcastStrategy.Domain, FootballStrategy.Domain, PaintballStrategy.Domain];
 
     public static bool IsKnown(string domain) => KnownDomains.Contains(domain);
 
@@ -19,6 +21,7 @@ public sealed class StrategyCatalog(WorkerOptions options, WorkerState state, Mo
     {
         PodcastStrategy.Domain => PodcastStrategy.Describe(state.WorkerId),
         FootballStrategy.Domain => FootballStrategy.Describe(state.WorkerId),
+        PaintballStrategy.Domain => PaintballStrategy.Describe(state.WorkerId),
         _ => throw new ArgumentOutOfRangeException(nameof(options), options.Domain, "Unknown domain"),
     };
 
@@ -29,6 +32,7 @@ public sealed class StrategyCatalog(WorkerOptions options, WorkerState state, Mo
     {
         PodcastStrategy.Domain => [ModelCatalog.SileroVad],
         FootballStrategy.Domain => [ModelCatalog.FootballBall],
+        PaintballStrategy.Domain => [],
         _ => [],
     };
 
@@ -43,6 +47,8 @@ public sealed class StrategyCatalog(WorkerOptions options, WorkerState state, Mo
             case FootballStrategy.Domain:
                 models.LoadBall(paths[ModelCatalog.FootballBall]);
                 break;
+            case PaintballStrategy.Domain:
+                break;
         }
     }
 
@@ -50,6 +56,7 @@ public sealed class StrategyCatalog(WorkerOptions options, WorkerState state, Mo
     {
         PodcastStrategy.Domain => new PodcastStrategy(models.Vad),
         FootballStrategy.Domain => new FootballStrategy(models.Ball),
+        PaintballStrategy.Domain => new PaintballStrategy(),
         _ => throw new InvalidOperationException($"Unknown domain '{options.Domain}'"),
     };
 }
