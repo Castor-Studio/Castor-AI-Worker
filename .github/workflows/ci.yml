@@ -33,7 +33,11 @@ jobs:
           dotnet pack Castor.AI.Contracts/Castor.AI.Contracts.csproj -c Release -o out -p:Version=$VERSION
           dotnet pack Castor.AI/Castor.AI.csproj -c Release -o out -p:Version=$VERSION
 
+      # Short-lived and never fatal: the org's free-plan storage quota is shared
+      # with GitHub Packages, and no later job uses these packages.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: nuget-${{ env.VERSION }}
           path: out/*.nupkg
+          retention-days: 3
