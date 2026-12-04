@@ -33,3 +33,19 @@ jobs:
 
       - name: Push
         run: dotnet nuget push "out/*.nupkg" --source https://nuget.pkg.github.com/Castor-Studio/index.json --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
+
+      # GitHub Packages shares the org's free-plan storage quota with Actions artifacts.
+      # Keep the 3 newest versions: Castor Studio pins exact versions.
+      - name: Prune old Castor.AI.Contracts versions
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: Castor.AI.Contracts
+          package-type: nuget
+          min-versions-to-keep: 3
+
+      - name: Prune old Castor.AI versions
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: Castor.AI
+          package-type: nuget
+          min-versions-to-keep: 3
