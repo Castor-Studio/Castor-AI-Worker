@@ -1,0 +1,27 @@
+{
+  // Paintball Xball 5v5 worker (zero-dependency fixed-camera foreground analysis).
+  // Breakout (0..5s) triggers split_breakout scene, then cuts between wide and team side cams
+  // weighted by Snake > Bunker intensity.
+  "name": "Paintball Xball 5v5 - 3 cameras",
+  "domain": "paintball",
+  "description": "Fixed-camera foreground analysis + Snake/Bunker auto-director with Breakout split-screen.",
+  "params": {
+    "breakout_duration_s": "5.0",
+    "min_hold_s": "2.5",
+    "bleachers_max_y": "0.095",
+    "diff_threshold": "42",
+    "default_confidence": "0.92"
+  },
+  "arbiter": {
+    "min_confidence": 0.5,
+    "max_decision_age_ms": 500,
+    "manual_lock_ms": 5000,
+    "default_min_hold_ms": 2500
+  },
+  "initial_camera": "cam-wide",
+  "cameras": [
+    { "id": "cam-wide", "label": "Wide", "role": "wide" },
+    { "id": "cam-team-a", "label": "Team A", "role": "team_a" },
+    { "id": "cam-team-b", "label": "Team B", "role": "team_b" }
+  ]
+}
